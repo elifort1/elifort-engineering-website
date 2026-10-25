@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EliFort Agent | Lead Qualification & Social Media</title>
+  <meta name="description" content="Free internal agent for EliFort Engineering Limited — lead qualification and social media content generation.">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Agent-specific styles */
+    .agent-hero {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 48px 0 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .agent-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .agent-hero p {
+      color: var(--stone-light);
+      max-width: 520px;
+      font-size: 0.98rem;
+    }
+    .agent-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .agent-tab {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--stone-light);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .agent-tab:hover {
+      border-color: var(--bronze);
+      color: #fff;
+    }
+    .agent-tab.active {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: #fff;
+    }
+    .agent-panel {
+      display: none;
+      padding: 40px 0 60px;
+    }
+    .agent-panel.active {
+      display: block;
+    }
+    .agent-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .agent-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .agent-card .sub {
+      color: var(--stone);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--cream);
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--bronze);
+    }
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .btn-agent {
+      background: var(--bronze);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-agent:hover { background: var(--bronze-deep); }
+    .btn-agent.secondary {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-soft);
+    }
+    .btn-agent.secondary:hover {
+      border-color: var(--bronze);
+      color: var(--bronze-deep);
+    }
+    .result-box {
+      display: none;
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .result-box.visible { display: block; }
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .score-hot { background: #dcfce7; color: #166534; }
+    .score-warm { background: #fef9c3; color: #854d0e; }
+    .score-cold { background: #f1f5f9; color: #475569; }
+    .result-summary {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+    .wa-preview {
+      background: #075e54;
+      color: #e7ffdb;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .copy-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-btn.copied { background: #166534; }
+    .platform-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--line-strong);
+      background: var(--cream);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: #fff;
+    }
+    .content-output {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      min-height: 120px;
+    }
+    .content-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--stone);
+    }
+    .tip {
+      font-size: 0.82rem;
+      color: var(--stone);
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .tip i { color: var(--bronze); margin-top: 2px; }
+    .agent-footer {
+      text-align: center;
+      padding: 30px 0 50px;
+      color: var(--stone);
+      font-size: 0.85rem;
+    }
+    /* Floating WhatsApp button */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      z-index: 9999;
+      transition: transform 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .wa-float:hover {
+      background: #1ebe57;
+      transform: scale(1.08);
+      color: #fff;
+    }
+    @media (max-width: 480px) {
+      .wa-float { bottom: 18px; right: 18px; width: 52px; height: 52px; font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-bar">
+    <div class="container">
+      <span><span class="pulse"></span> EliFort Agent · Free Internal Tool</span>
+      <span class="status-clock">--:--:-- EAT</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        ELI<span>FORT</span>
+        <span class="logo-sub">Engineering<br>Limited</span>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="materials.html">Materials</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a href="agent.html" class="active">Agent</a>
+        <a href="https://wa.me/256755041880" target="_blank" rel="noopener" class="btn btn-wa">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="agent-hero">
+    <div class="container">
+      <h1>EliFort Agent</h1>
+      <p>Free internal tool for lead qualification and social media content. No accounts, no fees — just open and use.</p>
+      <div style="margin-top:18px; margin-bottom:8px;">
+        <a href="https://wa.me/256755041880" target="_blank" rel="noopener" class="btn btn-wa" style="display:inline-flex; align-items:center; gap:8px; padding:11px 20px; font-size:0.92rem;">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+      <div class="agent-tabs">
+        <button class="agent-tab active" data-panel="leads">
+          <i class="fas fa-user-check"></i> Lead Qualification
+        </button>
+        <button class="agent-tab" data-panel="social">
+          <i class="fas fa-bullhorn"></i> Social Media Manager
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEAD QUALIFICATION ==================== -->
+  <section class="agent-panel active" id="panel-leads">
+    <div class="container" style="max-width:720px">
+      <div class="agent-card">
+        <h2>Lead Qualification</h2>
+        <p class="sub">Fill in what you know about the enquiry. The agent scores the lead and prepares a clean WhatsApp handoff message.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="lead-name">Client name</label>
+            <input type="text" id="lead-name" placeholder="e.g. Arthur Musisi">
+          </div>
+          <div class="form-group">
+            <label for="lead-phone">Phone / WhatsApp</label>
+            <input type="tel" id="lead-phone" placeholder="+256 7XX XXX XXX">
+          </div>
+          <div class="form-group">
+            <label for="lead-location">Project location</label>
+            <select id="lead-location">
+              <option value="">Select area…</option>
+              <option value="Kampala">Kampala</option>
+              <option value="Wakiso / Kira / Naalya">Wakiso / Kira / Naalya</option>
+              <option value="Kitende / Kajjansi">Kitende / Kajjansi</option>
+              <option value="Entebbe">Entebbe</option>
+              <option value="Jinja / Eastern">Jinja / Eastern</option>
+              <option value="Other / Diaspora">Other / Diaspora</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lead-service">Main service needed</label>
+            <select id="lead-service">
+              <option value="">Select service…</option>
+              <option value="Bathroom & Shower Systems">Bathroom & Shower Systems</option>
+              <option value="TV Wall Units & Living Spaces">TV Wall Units & Living Spaces</option>
+              <option value="Kitchens & Cabinetry">Kitchens & Cabinetry</option>
+              <option value="Tiling, Painting & Surfaces">Tiling, Painting & Surfaces</option>
+              <option value="Gypsum, Ceilings & Partitions">Gypsum, Ceilings & Partitions</option>
+              <option value="Civil Works & Project Management">Civil Works & Project Management</option>
+              <option value="Full interior package">Full interior package</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lead-budget">Budget range (UGX)</label>
+            <select id="lead-budget">
+              <option value="">Not discussed</option>
+              <option value="Under 5M">Under 5 million</option>
+              <option value="5–15M">5 – 15 million</option>
+              <option value="15–40M">15 – 40 million</option>
+              <option value="40M+">40 million+</option>
+              <option value="Open / Flexible">Open / Flexible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lead-timeline">Desired timeline</label>
+            <select id="lead-timeline">
+              <option value="">Not discussed</option>
+              <option value="Urgent (this month)">Urgent (this month)</option>
+              <option value="1–3 months">1–3 months</option>
+              <option value="3–6 months">3–6 months</option>
+              <option value="Flexible / Planning">Flexible / Planning</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="lead-notes">Extra notes / what they said</label>
+            <textarea id="lead-notes" placeholder="Any details about the space, preferences, or questions they asked…"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="lead-source">How they found us</label>
+            <select id="lead-source">
+              <option value="">Unknown</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Website">Website</option>
+              <option value="Referral">Referral</option>
+              <option value="Social media">Social media</option>
+              <option value="Walk-in / Site">Walk-in / Site</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lead-urgency">Their urgency feeling</label>
+            <select id="lead-urgency">
+              <option value="Medium">Medium</option>
+              <option value="High">High – ready to start</option>
+              <option value="Low">Low – just exploring</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-agent" id="qualify-btn">
+            <i class="fas fa-magic"></i> Qualify Lead
+          </button>
+          <button class="btn-agent secondary" id="clear-lead-btn">
+            Clear form
+          </button>
+        </div>
+
+        <div class="result-box" id="lead-result">
+          <div id="lead-score" class="score-badge"></div>
+          <div class="result-summary" id="lead-summary"></div>
+          <p style="font-size:0.85rem; color:var(--stone); margin-bottom:8px;">Ready WhatsApp message:</p>
+          <div class="wa-preview" id="wa-message"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="copy-btn" id="copy-wa-btn">
+              <i class="fas fa-copy"></i> Copy message
+            </button>
+            <a class="btn-agent" id="open-wa-btn" href="#" target="_blank" style="text-decoration:none;">
+              <i class="fab fa-whatsapp"></i> Open WhatsApp
+            </a>
+          </div>
+          <p class="tip"><i class="fas fa-lightbulb"></i> Tip: Send this message from the company WhatsApp so the conversation stays in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOCIAL MEDIA MANAGER ==================== -->
+  <section class="agent-panel" id="panel-social">
+    <div class="container" style="max-width:720px">
+      <div class="agent-card">
+        <h2>Social Media Manager</h2>
+        <p class="sub">Generate on-brand captions for WhatsApp Status, Instagram, Facebook and X. Built around EliFort’s voice: Quality · Time · Cost.</p>
+
+        <label style="font-size:0.82rem; font-weight:500; margin-bottom:8px; display:block;">Platform</label>
+        <div class="platform-chips" id="platform-chips">
+          <button class="chip active" data-platform="whatsapp">WhatsApp Status</button>
+          <button class="chip" data-platform="instagram">Instagram</button>
+          <button class="chip" data-platform="facebook">Facebook</button>
+          <button class="chip" data-platform="x">X (Twitter)</button>
+        </div>
+
+        <div class="form-grid" style="margin-top:8px;">
+          <div class="form-group">
+            <label for="content-type">Content type</label>
+            <select id="content-type">
+              <option value="project">Project highlight</option>
+              <option value="material">Material / quality tip</option>
+              <option value="principle">Quality · Time · Cost</option>
+              <option value="behind">Behind the scenes</option>
+              <option value="cta">Call to action / enquiry</option>
+              <option value="testimonial">Client result style</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="content-service">Focus service (optional)</label>
+            <select id="content-service">
+              <option value="">Any / general</option>
+              <option value="showers">Bathroom & Shower Systems</option>
+              <option value="tv">TV Wall Units</option>
+              <option value="kitchen">Kitchens & Cabinetry</option>
+              <option value="tiling">Tiling & Painting</option>
+              <option value="gypsum">Gypsum & Partitions</option>
+              <option value="civil">Civil & Project Management</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="content-detail">Extra detail (project name, location, or specific point)</label>
+            <input type="text" id="content-detail" placeholder="e.g. Frameless showers in Kitende, or gypsum ceiling in Kira">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-agent" id="generate-content-btn">
+            <i class="fas fa-pen-fancy"></i> Generate Caption
+          </button>
+          <button class="btn-agent secondary" id="regen-btn" style="display:none;">
+            <i class="fas fa-sync"></i> Generate another
+          </button>
+        </div>
+
+        <div class="result-box" id="social-result">
+          <div class="content-output" id="content-output"></div>
+          <div class="content-meta">
+            <span id="char-count">0 characters</span>
+            <button class="copy-btn" id="copy-content-btn">
+              <i class="fas fa-copy"></i> Copy caption
+            </button>
+          </div>
+          <p class="tip"><i class="fas fa-lightbulb"></i> Pair with a clear photo of the finished work. Keep text short on WhatsApp Status and X.</p>
+        </div>
+      </div>
+
+      <!-- Quick content calendar ideas -->
+      <div class="agent-card">
+        <h2>Weekly content ideas</h2>
+        <p class="sub">Simple rotating themes you can use every week.</p>
+        <ul style="font-size:0.93rem; line-height:1.8; color:var(--ink-soft);">
+          <li><strong>Monday</strong> — Project highlight (photo + short caption)</li>
+          <li><strong>Wednesday</strong> — Material or quality tip</li>
+          <li><strong>Friday</strong> — Principle reminder (Quality · Time · Cost)</li>
+          <li><strong>Weekend</strong> — Soft call-to-action + WhatsApp link</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="agent-footer">
+    <div class="container">
+      EliFort Agent · Free internal tool · No data leaves your browser<br>
+      <a href="index.html" style="color:var(--bronze);">← Back to website</a>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    // ---------- Tabs ----------
+    const tabs = document.querySelectorAll(".agent-tab");
+    const panels = document.querySelectorAll(".agent-panel");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("panel-" + tab.dataset.panel).classList.add("active");
+      });
+    });
+
+    // ---------- Lead Qualification ----------
+    const qualifyBtn = document.getElementById("qualify-btn");
+    const clearLeadBtn = document.getElementById("clear-lead-btn");
+    const leadResult = document.getElementById("lead-result");
+    const leadScore = document.getElementById("lead-score");
+    const leadSummary = document.getElementById("lead-summary");
+    const waMessage = document.getElementById("wa-message");
+    const copyWaBtn = document.getElementById("copy-wa-btn");
+    const openWaBtn = document.getElementById("open-wa-btn");
+
+    function scoreLead(data) {
+      let score = 40; // base
+      // Budget
+      if (data.budget === "40M+" || data.budget === "Open / Flexible") score += 25;
+      else if (data.budget === "15–40M") score += 18;
+      else if (data.budget === "5–15M") score += 10;
+      else if (data.budget === "Under 5M") score += 2;
+      // Timeline / urgency
+      if (data.urgency === "High – ready to start") score += 20;
+      else if (data.urgency === "Medium") score += 10;
+      if (data.timeline === "Urgent (this month)") score += 12;
+      else if (data.timeline === "1–3 months") score += 8;
+      // Service clarity
+      if (data.service && data.service !== "Not sure yet") score += 10;
+      // Location (core markets)
+      if (["Kampala", "Wakiso / Kira / Naalya", "Kitende / Kajjansi"].includes(data.location)) score += 8;
+      // Source
+      if (data.source === "Referral") score += 10;
+      else if (data.source === "WhatsApp" || data.source === "Website") score += 5;
+      // Has phone
+      if (data.phone && data.phone.replace(/\D/g, "").length >= 9) score += 5;
+
+      score = Math.min(100, Math.max(0, score));
+      let label, cls;
+      if (score >= 70) { label = "HOT Lead"; cls = "score-hot"; }
+      else if (score >= 45) { label = "WARM Lead"; cls = "score-warm"; }
+      else { label = "COLD / Needs nurture"; cls = "score-cold"; }
+      return { score, label, cls };
+    }
+
+    function buildSummary(data, result) {
+      const lines = [];
+      lines.push(`Lead Score: ${result.score}/100 — ${result.label}`);
+      lines.push("");
+      if (data.name) lines.push(`Name: ${data.name}`);
+      if (data.phone) lines.push(`Phone: ${data.phone}`);
+      if (data.location) lines.push(`Location: ${data.location}`);
+      if (data.service) lines.push(`Service interest: ${data.service}`);
+      if (data.budget) lines.push(`Budget: ${data.budget}`);
+      if (data.timeline) lines.push(`Timeline: ${data.timeline}`);
+      if (data.urgency) lines.push(`Urgency: ${data.urgency}`);
+      if (data.source) lines.push(`Source: ${data.source}`);
+      if (data.notes) {
+        lines.push("");
+        lines.push("Notes:");
+        lines.push(data.notes);
+      }
+      lines.push("");
+      if (result.score >= 70) {
+        lines.push("Recommendation: Prioritise. Call or WhatsApp today and offer a site visit or detailed scope discussion.");
+      } else if (result.score >= 45) {
+        lines.push("Recommendation: Follow up within 24–48 hrs. Clarify budget and timeline, then propose next step.");
+      } else {
+        lines.push("Recommendation: Add to nurture list. Send useful content (project photos / material tips) and check back in 1–2 weeks.");
+      }
+      return lines.join("\n");
+    }
+
+    function buildWaMessage(data) {
+      const parts = [];
+      parts.push("Hello" + (data.name ? " " + data.name.split(" ")[0] : "") + ",");
+      parts.push("");
+      parts.push("Thank you for your interest in EliFort Engineering Limited.");
+      parts.push("");
+      if (data.service) {
+        parts.push(`We noted you are looking at: ${data.service}.`);
+      }
+      if (data.location) {
+        parts.push(`Project location: ${data.location}.`);
+      }
+      parts.push("");
+      parts.push("We work to three clear principles — Quality, Time and Cost — so you always know what to expect.");
+      parts.push("");
+      parts.push("To give you accurate next steps, could you share:");
+      parts.push("1. A few more details about the space / rooms involved");
+      parts.push("2. Your preferred timeline");
+      parts.push("3. Rough budget range (if known)");
+      parts.push("");
+      parts.push("Once we have that, we can advise on scope, materials and a realistic programme.");
+      parts.push("");
+      parts.push("Looking forward to hearing from you.");
+      parts.push("— EliFort Engineering Limited");
+      parts.push("Kampala | +256 755 041 880");
+      return parts.join("\n");
+    }
+
+    qualifyBtn.addEventListener("click", () => {
+      const data = {
+        name: document.getElementById("lead-name").value.trim(),
+        phone: document.getElementById("lead-phone").value.trim(),
+        location: document.getElementById("lead-location").value,
+        service: document.getElementById("lead-service").value,
+        budget: document.getElementById("lead-budget").value,
+        timeline: document.getElementById("lead-timeline").value,
+        notes: document.getElementById("lead-notes").value.trim(),
+        source: document.getElementById("lead-source").value,
+        urgency: document.getElementById("lead-urgency").value,
+      };
+
+      if (!data.name && !data.phone && !data.service) {
+        alert("Please fill at least a name, phone or service so the agent has something to work with.");
+        return;
+      }
+
+      const result = scoreLead(data);
+      leadScore.textContent = result.label + "  ·  " + result.score + "/100";
+      leadScore.className = "score-badge " + result.cls;
+      leadSummary.textContent = buildSummary(data, result);
+
+      const msg = buildWaMessage(data);
+      waMessage.textContent = msg;
+
+      // Prepare WhatsApp link (to the lead if we have their number, otherwise company number for internal use)
+      let phoneClean = (data.phone || "").replace(/\D/g, "");
+      if (phoneClean.startsWith("0")) phoneClean = "256" + phoneClean.slice(1);
+      if (phoneClean.length < 10) phoneClean = "256755041880"; // fallback to company
+      openWaBtn.href = `https://wa.me/${phoneClean}?text=${encodeURIComponent(msg)}`;
+
+      leadResult.classList.add("visible");
+      leadResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    clearLeadBtn.addEventListener("click", () => {
+      ["lead-name","lead-phone","lead-location","lead-service","lead-budget","lead-timeline","lead-notes","lead-source"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("lead-urgency").value = "Medium";
+      leadResult.classList.remove("visible");
+    });
+
+    copyWaBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(waMessage.textContent).then(() => {
+        copyWaBtn.classList.add("copied");
+        copyWaBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+        setTimeout(() => {
+          copyWaBtn.classList.remove("copied");
+          copyWaBtn.innerHTML = '<i class="fas fa-copy"></i> Copy message';
+        }, 2000);
+      });
+    });
+
+    // ---------- Social Media Manager ----------
+    let currentPlatform = "whatsapp";
+    const platformChips = document.querySelectorAll("#platform-chips .chip");
+    platformChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        platformChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentPlatform = chip.dataset.platform;
+      });
+    });
+
+    const contentBank = {
+      project: {
+        showers: [
+          "Clean lines. Solid waterproofing. Hardware that still looks good after years of use.\n\nFrameless shower systems done the EliFort way — Quality · Time · Cost.\n\nServing Kampala, Wakiso & beyond.",
+          "A bathroom should feel calm the moment you walk in.\n\nTempered glass, proper sealing, and details that last. That’s the standard we hold on every shower installation.",
+        ],
+        tv: [
+          "A TV wall should disappear into the room — clean cabling, soft lighting, and storage that actually works.\n\nCustom media units by EliFort Engineering.",
+          "Floating lines, hidden power, integrated LED.\n\nLiving spaces finished so the room feels finished — not temporary.",
+        ],
+        kitchen: [
+          "Kitchens that work hard and still look sharp.\n\nSoft-close fittings, sensible storage, and worktops chosen for real daily use. Built around how you cook.",
+          "From modular to fully bespoke — every kitchen we deliver is measured twice and finished once.",
+        ],
+        tiling: [
+          "Good tiling starts long before the first tile is laid — substrate, levels, and the right adhesive for the job.\n\nDurable surfaces for homes and commercial spaces.",
+          "Floor and wall finishes that stand up to traffic and still look intentional years later.",
+        ],
+        gypsum: [
+          "Level ceilings, clean bulkheads, and lighting planned in from the start.\n\nGypsum systems that make the whole room feel considered.",
+          "Partitions and ceilings that define space without making it feel smaller. Precision work.",
+        ],
+        civil: [
+          "Finishes only succeed when the sequence is right.\n\nWe coordinate civil works and interiors so the project stays on programme and on quality.",
+          "Site supervision that protects both the timeline and the finish quality. One team, clear accountability.",
+        ],
+        general: [
+          "Another space delivered with the three non-negotiables: Quality. Time. Cost.\n\nEliFort Engineering Limited — interior finishes & civil coordination across Kampala and Wakiso.",
+          "From first conversation to handover, we keep the scope clear and the standard high.\n\nThat’s how we work.",
+        ],
+      },
+      material: {
+        general: [
+          "Material tip: The cheapest tile is rarely the most economical once you factor in labour, adhesive and the chance of early failure.\n\nWe specify for the actual use of the space.",
+          "Hardware is where many finishes fail first. We choose hinges, handles and shower fittings that match the expected daily load — not just the look on day one.",
+          "Waterproofing is invisible until it isn’t. Proper membrane and detailing in wet areas is non-negotiable on every EliFort bathroom.",
+        ],
+      },
+      principle: {
+        general: [
+          "Quality · Time · Cost\n\nThree words we repeat on every project. Not as a slogan — as the filter for every decision on site.",
+          "Quality without a realistic programme is incomplete.\nTime without cost control is chaos.\nCost without quality is a false economy.\n\nWe hold all three.",
+          "No vague scopes. No hidden mark-ups. No hoping the client won’t notice a delay.\n\nThat’s the standard behind every EliFort job.",
+        ],
+      },
+      behind: {
+        general: [
+          "Behind every clean finish is careful sequencing, substrate prep, and people who take pride in the junctions most clients never see.",
+          "Site progress: measuring twice, protecting finished work, and keeping the programme honest even when conditions change.",
+        ],
+      },
+      cta: {
+        general: [
+          "Planning a bathroom, kitchen, TV wall or full interior package?\n\nSend us a message with the location and what you need. We’ll respond with clear next steps on scope, timeline and cost.\n\nWhatsApp: +256 755 041 880",
+          "Ready to talk about finishes that last?\n\nEliFort Engineering Limited — Kampala & surrounding areas.\nQuality · Time · Cost\n\nReach us on WhatsApp: +256 755 041 880",
+        ],
+      },
+      testimonial: {
+        general: [
+          "“The showers still look and perform the way they did on handover.”\n\nThat’s the feedback we aim for — not just a nice photo on day one.",
+          "When the junctions are detailed properly and the materials match the use, the space keeps its quality long after we leave site.",
+        ],
+      },
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateCaption() {
+      const type = document.getElementById("content-type").value;
+      const service = document.getElementById("content-service").value || "general";
+      const detail = document.getElementById("content-detail").value.trim();
+
+      let pool = [];
+      if (contentBank[type]) {
+        if (contentBank[type][service]) pool = contentBank[type][service];
+        else if (contentBank[type].general) pool = contentBank[type].general;
+      }
+      if (!pool.length) pool = contentBank.project.general;
+
+      let text = pick(pool);
+
+      // Inject detail if provided
+      if (detail) {
+        if (type === "project") {
+          text = detail + "\n\n" + text;
+        } else {
+          text = text + "\n\n" + detail;
+        }
+      }
+
+      // Platform adjustments
+      if (currentPlatform === "x") {
+        // Keep shorter
+        if (text.length > 260) {
+          text = text.split("\n\n")[0];
+          if (text.length > 240) text = text.slice(0, 237) + "...";
+        }
+        text += "\n\n#EliFort #KampalaInteriors";
+      } else if (currentPlatform === "instagram") {
+        text += "\n\n.\n.\n.\n#EliFortEngineering #InteriorDesignKampala #KampalaHomes #QualityTimeCost #UgandaConstruction #ShowerCabin #CustomJoinery";
+      } else if (currentPlatform === "facebook") {
+        text += "\n\nEliFort Engineering Limited | Kampala\nQuality · Time · Cost\nWhatsApp: +256 755 041 880";
+      } else {
+        // WhatsApp Status — keep relatively short
+        if (text.length > 400) text = text.split("\n\n").slice(0, 2).join("\n\n");
+      }
+
+      return text;
+    }
+
+    const generateBtn = document.getElementById("generate-content-btn");
+    const regenBtn = document.getElementById("regen-btn");
+    const socialResult = document.getElementById("social-result");
+    const contentOutput = document.getElementById("content-output");
+    const charCount = document.getElementById("char-count");
+    const copyContentBtn = document.getElementById("copy-content-btn");
+
+    function showContent() {
+      const text = generateCaption();
+      contentOutput.textContent = text;
+      charCount.textContent = text.length + " characters";
+      socialResult.classList.add("visible");
+      regenBtn.style.display = "inline-flex";
+      socialResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    generateBtn.addEventListener("click", showContent);
+    regenBtn.addEventListener("click", showContent);
+
+    copyContentBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(contentOutput.textContent).then(() => {
+        copyContentBtn.classList.add("copied");
+        copyContentBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+        setTimeout(() => {
+          copyContentBtn.classList.remove("copied");
+          copyContentBtn.innerHTML = '<i class="fas fa-copy"></i> Copy caption';
+        }, 2000);
+      });
+    });
+  })();
+  </script>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/256755041880" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</body>
+</html>
