@@ -3,55 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      EliFort Engineering Limited | Interior Design & Construction in Kampala
-    </title>
     <meta
-      name="description"
-      content="EliFort Engineering Limited delivers premium interior finishes, custom joinery and civil engineering in Kampala. Quality. Time. Cost. Showers, kitchens, TV units, tiling & more."
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me;"
     />
-    <meta
-      name="keywords"
-      content="interior design Kampala, construction Uganda, shower cabins, TV wall units, kitchen installation, civil engineering, EliFort"
-    />
-    <meta
-      property="og:title"
-      content="EliFort Engineering Limited | Interior Design & Construction"
-    />
-    <meta
-      property="og:description"
-      content="Premium interior finishes and civil engineering in Kampala. Quality. Time. Cost."
-    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow" />
+    <title>EliFort Engineering Limited | Luxury Interior Finishes & Civil Engineering</title>
+    <meta name="description" content="Bespoke interior finishes, frameless shower enclosures, custom kitchens, gypsum ceilings, and turnkey civil engineering. Governed by Quality, Time, and Cost." />
+    <meta property="og:title" content="EliFort Engineering Limited | Interior Architecture & Civil Engineering" />
+    <meta property="og:description" content="Bespoke interior finishes, frameless shower systems, custom kitchens, gypsum ceilings, and turnkey civil engineering. Quality. Time. Cost." />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://elifort1.github.io/elifort-engineering-website/"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="images/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="images/favicon-16x16.png"
-    />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <meta property="og:url" content="https://elifort1.github.io/elifort-engineering-website/" />
     <link rel="manifest" href="images/site.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="status-bar">
       <div class="container">
-        <span><span class="pulse"></span> Operational · Kampala, Uganda</span>
-        <span class="status-clock">--:--:-- EAT</span>
+        <span><span class="pulse"></span> Operational · Bukoto-Kisaasi Road, Kampala</span>
+        <div class="status-bar-right">
+          <a href="tel:+256787235837" class="status-tel"><i class="fas fa-phone"></i> +256 787 235 837</a>
+          <span class="status-clock">--:--:-- EAT</span>
+        </div>
       </div>
     </div>
 
@@ -61,20 +48,25 @@
           ELI<span>FORT</span>
           <span class="logo-sub">Engineering<br />Limited</span>
         </a>
-        <button class="menu-toggle" aria-label="Menu" type="button">
+        <button
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          type="button"
+        >
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Primary Navigation">
           <a href="index.html" class="active">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="materials.html">Materials</a>
+          <a href="services.html">Interiors &amp; Services</a>
           <a href="projects.html">Projects</a>
+          <a href="materials.html">Materials</a>
+          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
           <a
             href="https://wa.me/256755041880"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             class="btn btn-wa"
           >
             <i class="fab fa-whatsapp"></i> WhatsApp
@@ -82,313 +74,345 @@
         </nav>
       </div>
     </header>
-
-    <section class="hero">
-      <div
-        class="hero-bg"
-        style="
-          background-image: url(&quot;images/beautiful%20shining%20house.png&quot;);
-        "
-      ></div>
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <span class="badge"
-          ><i class="fas fa-map-marker-alt"></i> Kampala · Wakiso · Entebbe ·
-          Jinja</span
-        >
-        <h1>Spaces that work.<br />Finishes that <em>last.</em></h1>
-        <p class="hero-lead">
-          EliFort Engineering Limited plans and delivers premium interior
-          finishes and custom joinery across Uganda — guided by three
-          non-negotiables:
-          <strong style="color: #fbbf24">Quality. Time. Cost.</strong>
-        </p>
-        <div class="hero-actions">
-          <a href="contact.html" class="btn btn-bronze">Request a Quote</a>
-          <a href="projects.html" class="btn btn-outline">View Our Work</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>Quality</strong>
-            <span>Materials &amp; finish</span>
-          </div>
-          <div class="stat">
-            <strong>Time</strong>
-            <span>On-schedule delivery</span>
-          </div>
-          <div class="stat">
-            <strong>Cost</strong>
-            <span>Clear, fixed budgets</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What we deliver</p>
-          <h2 class="section-title">Interior finishes that last</h2>
-          <p class="section-desc">
-            From frameless shower cabins and TV wall units to kitchens, tiling
-            and gypsum — we turn ideas into durable, beautiful rooms.
-          </p>
-        </div>
-        <div class="grid-3 reveal">
-          <div class="card">
-            <div class="card-icon"><i class="fas fa-shower"></i></div>
-            <h3>Bathroom &amp; Shower Systems</h3>
-            <p>
-              Frameless glass enclosures, waterproofing, premium hardware and
-              spa-like detailing for homes and hotels.
+    <main id="main-content">
+      <section class="hero">
+        <div
+          class="hero-bg"
+          style="background-image: url('images/beautiful%20shining%20house.png');"
+        ></div>
+        <div class="hero-grid-lines"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-layout">
+          <div>
+            <p class="hero-eyebrow">
+              <i class="fas fa-compass-drafting"></i> Architectural Interiors &amp; Structural Engineering
             </p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><i class="fas fa-tv"></i></div>
-            <h3>TV Units &amp; Living Spaces</h3>
-            <p>
-              Custom media walls, integrated lighting and clean joinery that
-              hide cables and elevate everyday living.
+            <h1>Bespoke interiors.<br />Finishes that <em>last.</em></h1>
+            <p class="hero-lead">
+              EliFort Engineering Limited transforms residential and commercial spaces with precision interior fit-outs, custom joinery, and disciplined civil engineering — governed by
+              <strong style="color: #d4b175">Quality. Time. Cost.</strong>
             </p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><i class="fas fa-kitchen-set"></i></div>
-            <h3>Kitchens &amp; Cabinetry</h3>
-            <p>
-              Modular and bespoke kitchens, wardrobes and storage solutions
-              designed around how you actually use the space.
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><i class="fas fa-border-all"></i></div>
-            <h3>Tiling, Painting &amp; Finishes</h3>
-            <p>
-              Commercial and residential tiling, gypsum ceilings, painting and
-              decorative finishes executed to a high standard.
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><i class="fas fa-hard-hat"></i></div>
-            <h3>Site Coordination</h3>
-            <p>
-              When finishes meet the building, we coordinate sequence and
-              protection so the final surface stays clean and true.
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><i class="fas fa-drafting-compass"></i></div>
-            <h3>Planning &amp; Project Control</h3>
-            <p>
-              Clear scopes, itemised budgets and milestone tracking so you
-              always know cost, quality and timeline.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark-section">
-      <div class="container grid-2">
-        <div>
-          <p class="section-tag">01 · Why EliFort</p>
-          <h2 class="section-title">Three absolute commitments</h2>
-          <p class="section-desc" style="margin-bottom: 28px">
-            Homeowners, landlords and businesses no longer have to choose
-            between beautiful finishes and reliable delivery. We close that gap.
-          </p>
-          <div class="principle-card">
-            <h4>Quality that holds up</h4>
-            <p>
-              Material selection, detailing and workmanship checked against
-              clear standards — so the space still looks and works years later.
-            </p>
-          </div>
-          <div class="principle-card">
-            <h4>Time you can plan around</h4>
-            <p>
-              Realistic schedules, milestone updates and accountable site
-              presence. We treat handover dates as commitments, not suggestions.
-            </p>
-          </div>
-          <div class="principle-card">
-            <h4>Cost without surprises</h4>
-            <p>
-              Itemised quotations and change-control discipline. You see the
-              numbers before work starts and stay in control as the project
-              progresses.
-            </p>
-          </div>
-        </div>
-        <div class="media-frame">
-          <img
-            src="images/projects/modern-living-room.jpeg"
-            alt="Modern living space by EliFort Engineering"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Selected work</p>
-          <h2 class="section-title">Recent projects</h2>
-          <p class="section-desc">
-            A sample of interiors and finishes delivered for clients across
-            greater Kampala.
-          </p>
-        </div>
-        <div class="project-grid reveal">
-          <article class="project-card">
-            <div class="project-img">
-              <img
-                src="images/projects/kisaasi-showers.jpeg"
-                alt="Frameless shower enclosure"
-                loading="lazy"
-              />
-              <span class="loc-badge">Kisaasi</span>
+            <div class="hero-actions">
+              <a href="contact.html" class="btn btn-bronze">Request Itemised Quote</a>
+              <a href="projects.html" class="btn btn-outline">Explore Finished Spaces</a>
             </div>
-            <div class="project-body">
-              <h3>Frameless Shower Cabins</h3>
+            <div class="hero-stats">
+              <div class="stat">
+                <strong>Quality</strong>
+                <span>Certified materials</span>
+              </div>
+              <div class="stat">
+                <strong>Time</strong>
+                <span>Fixed handover dates</span>
+              </div>
+              <div class="stat">
+                <strong>Cost</strong>
+                <span>Itemised BOQs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-3d-stage">
+            <div class="spec-cube-card">
+              <div class="spec-cube-header">
+                <span>Interior Signature Specs</span>
+                <i class="fas fa-cube"></i>
+              </div>
+              <div class="spec-item">
+                <div class="spec-dot"><i class="fas fa-shower"></i></div>
+                <div>
+                  <strong>8–10 mm Tempered Glass</strong>
+                  <small>Frameless shower enclosures with 304 stainless hardware &amp; wet-room tanking.</small>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-dot"><i class="fas fa-lightbulb"></i></div>
+                <div>
+                  <strong>Laser-Levelled Gypsum</strong>
+                  <small>Multi-tiered architectural ceilings with concealed linear LED channels.</small>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-dot"><i class="fas fa-kitchen-set"></i></div>
+                <div>
+                  <strong>Bespoke Joinery &amp; Media Walls</strong>
+                  <small>Moisture-resistant HMR cabinetry, quartz worktops &amp; hidden power routing.</small>
+                </div>
+              </div>
+              <div class="spec-cube-footer">
+                <span>Inspection Protocol</span>
+                <strong><i class="fas fa-shield-check"></i> Zero-Defect Sign-Off</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header center reveal">
+            <p class="section-tag">Signature Interior &amp; Building Capabilities</p>
+            <h2 class="section-title">Architectural finishes engineered to endure</h2>
+            <p class="section-desc">
+              We lead with refined interior craftsmanship backed by full civil, structural, and MEP engineering accountability — one partner from shell to turnkey handover.
+            </p>
+          </div>
+
+          <div class="grid-3 reveal">
+            <div class="card card-featured">
+              <span class="card-badge">Core Specialty</span>
+              <div class="card-icon"><i class="fas fa-shower"></i></div>
+              <h3>Bathroom &amp; Shower Systems</h3>
               <p>
-                Tempered glass, premium hardware and waterproof detailing for a
-                clean spa finish.
+                8–10 mm frameless and black-grid tempered safety glass cabins, sub-tile waterproof tanking, and corrosion-resistant 304 stainless fittings.
               </p>
-              <span class="project-tag">Bathrooms</span>
             </div>
-          </article>
-          <article class="project-card">
-            <div class="project-img">
-              <img
-                src="images/projects/gypsum-ceiling.jpeg"
-                alt="Gypsum ceiling installation"
-                loading="lazy"
-              />
-              <span class="loc-badge">Kampala</span>
-            </div>
-            <div class="project-body">
-              <h3>Gypsum Ceilings &amp; Lighting</h3>
+            <div class="card card-featured">
+              <span class="card-badge">Core Specialty</span>
+              <div class="card-icon"><i class="fas fa-kitchen-set"></i></div>
+              <h3>Kitchens, Joinery &amp; TV Walls</h3>
               <p>
-                Level surfaces, recessed lighting and clean edges for modern
-                living and office spaces.
+                Custom moisture-resistant cabinetry, quartz countertops, wardrobes, and fluted media walls with concealed wiring and ambient LED lighting.
               </p>
-              <span class="project-tag">Finishes</span>
             </div>
-          </article>
-          <article class="project-card">
-            <div class="project-img">
-              <img
-                src="images/projects/commercial-tiling.jpeg"
-                alt="Commercial tiling"
-                loading="lazy"
-              />
-              <span class="loc-badge">Commercial</span>
-            </div>
-            <div class="project-body">
-              <h3>Commercial Tiling</h3>
+            <div class="card card-featured">
+              <span class="card-badge">Core Specialty</span>
+              <div class="card-icon"><i class="fas fa-border-all"></i></div>
+              <h3>Gypsum Ceilings, Tiling &amp; Partitions</h3>
               <p>
-                Durable floor and wall tiling for high-traffic retail and
-                workplace environments.
+                Laser-levelled ceiling bulkheads, large-format porcelain tiling, damp-shield architectural painting, and acoustic aluminium office partitions.
               </p>
-              <span class="project-tag">Tiling</span>
             </div>
-          </article>
-        </div>
-        <div class="text-center" style="margin-top: 40px">
-          <a href="projects.html" class="btn btn-dark">See full gallery</a>
-        </div>
-      </div>
-    </section>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-droplet-slash"></i></div>
+              <h3>Waterproofing &amp; Dampness Control</h3>
+              <p>
+                Diagnostic moisture mapping, rising-damp remediation, and crystalline or torch-on membranes so expensive interior finishes never peel or blister.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-bolt"></i></div>
+              <h3>Plumbing, Electrical &amp; Data (MEP)</h3>
+              <p>
+                Pressure-tested PPR water networks, concealed cisterns, load-balanced lighting circuits, and Cat6A structured cabling behind clean walls.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-drafting-compass"></i></div>
+              <h3>Architectural &amp; Structural Works</h3>
+              <p>
+                Code-compliant architectural planning, structural engineering, geotechnical site surveys, and turnkey building supervision.
+              </p>
+            </div>
+          </div>
 
-    <section class="cta-band">
-      <div class="container">
-        <h2>Ready to upgrade your space?</h2>
-        <p>
-          Tell us about the room, the building or the fit-out. We’ll respond
-          with a clear scope and quote.
-        </p>
-        <div class="actions">
-          <a href="contact.html" class="btn btn-bronze">Start a conversation</a>
-          <a
-            href="https://wa.me/256755041880"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-wa"
-          >
-            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-          </a>
+          <div class="text-center" style="margin-top: 28px">
+            <a href="services.html" class="btn btn-dark">Explore All 10 Divisions</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
+      <section class="section dark-section">
+        <div class="container grid-2">
+          <div>
+            <p class="section-tag">Why Clients Trust EliFort</p>
+            <h2 class="section-title">No delays. No hidden costs. No shortcuts.</h2>
+            <p class="section-desc" style="margin-bottom: 22px">
+              Property owners, corporate managers, and diaspora investors choose EliFort because we replace informal contracting guesswork with verifiable engineering discipline.
+            </p>
+            <div class="principle-card">
+              <h4>1. Quality that holds up</h4>
+              <p>
+                Verified material grades, proper substrate preparation, and multi-point engineering inspection checklists before final sign-off.
+              </p>
+            </div>
+            <div class="principle-card">
+              <h4>2. Time you can plan around</h4>
+              <p>
+                Realistic Gantt schedules, weekly photographic milestone reports, and dedicated on-site supervision so handover dates stay intact.
+              </p>
+            </div>
+            <div class="principle-card">
+              <h4>3. Cost without surprises</h4>
+              <p>
+                Itemised Bills of Quantities (BOQs) upfront and strict written change-control — you approve every shilling before work proceeds.
+              </p>
+            </div>
+          </div>
+          <div class="media-frame">
+            <img
+              src="images/projects/modern-living-room.jpeg"
+              alt="Bespoke TV media wall and living space finish by EliFort Engineering Limited"
+              loading="lazy"
+            />
+            <div class="media-caption">
+              <span>Custom Fluted Media Wall &amp; Recessed LED Cove</span>
+              <strong>Turnkey Interior</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sand-section">
+        <div class="container">
+          <div class="section-header center reveal">
+            <p class="section-tag">How We Deliver</p>
+            <h2 class="section-title">A clear path from inspection to handover</h2>
+          </div>
+          <div class="process-grid reveal">
+            <div class="process-step">
+              <div class="process-num">01</div>
+              <h4>Site Audit &amp; Brief</h4>
+              <p>We measure your space, inspect substrates for dampness or level issues, and document your design goals.</p>
+            </div>
+            <div class="process-step">
+              <div class="process-num">02</div>
+              <h4>Itemised BOQ &amp; Specs</h4>
+              <p>You receive a transparent line-by-line quotation specifying exact glass, board, tile, and hardware grades.</p>
+            </div>
+            <div class="process-step">
+              <div class="process-num">03</div>
+              <h4>Protected Execution</h4>
+              <p>Our supervised trades execute cleanly with weekly photo updates, dust containment, and strict sequence control.</p>
+            </div>
+            <div class="process-step">
+              <div class="process-num">04</div>
+              <h4>QA/QC Handover</h4>
+              <p>Every joint, seal, circuit, and hinge is tested against our engineering checklist before formal handover.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header center reveal">
+            <p class="section-tag">Selected Portfolio</p>
+            <h2 class="section-title">Recent interior &amp; finishing works</h2>
+            <p class="section-desc">
+              Real spaces executed by our team — built for daily performance and clean architectural lines.
+            </p>
+          </div>
+          <div class="project-grid reveal">
+            <article class="project-card">
+              <div class="project-img">
+                <img
+                  src="images/projects/kisaasi-showers.jpeg"
+                  alt="Frameless tempered glass shower enclosure in Kisaasi"
+                  loading="lazy"
+                />
+                <span class="loc-badge">Kisaasi</span>
+              </div>
+              <div class="project-body">
+                <h3>Frameless Shower Cabins</h3>
+                <p>
+                  8–10 mm tempered safety glass, 304 stainless hardware, and sub-tile waterproof tanking for a clean spa finish.
+                </p>
+                <span class="project-tag">Bathrooms &amp; Showers</span>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-img">
+                <img
+                  src="images/projects/gypsum-ceiling.jpeg"
+                  alt="Laser-levelled gypsum ceiling with LED lighting"
+                  loading="lazy"
+                />
+                <span class="loc-badge">Kampala</span>
+              </div>
+              <div class="project-body">
+                <h3>Gypsum Ceilings &amp; Lighting</h3>
+                <p>
+                  Laser-levelled gypsum bulkheads, recessed linear lighting, and crisp shadow-gap edges for living and office spaces.
+                </p>
+                <span class="project-tag">Ceilings &amp; Lighting</span>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-img">
+                <img
+                  src="images/projects/commercial-tiling.jpeg"
+                  alt="Commercial porcelain floor and wall tiling"
+                  loading="lazy"
+                />
+                <span class="loc-badge">Commercial</span>
+              </div>
+              <div class="project-body">
+                <h3>Commercial Tiling &amp; Surfaces</h3>
+                <p>
+                  Self-levelled screeds and high-durability porcelain installations engineered for heavy retail and corporate footfall.
+                </p>
+                <span class="project-tag">Tiling &amp; Surfaces</span>
+              </div>
+            </article>
+          </div>
+          <div class="text-center" style="margin-top: 28px">
+            <a href="projects.html" class="btn btn-dark">View Full Project Gallery</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container">
+          <h2>Ready to upgrade your home or commercial space?</h2>
+          <p>
+            Share your room dimensions, drawings, or site location. Our engineering desk will respond with a clear programme and itemised quote.
+          </p>
+          <div class="actions">
+            <a href="contact.html" class="btn btn-bronze">Request Itemised Quote</a>
+            <a
+              href="https://wa.me/256755041880"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-wa"
+            >
+              <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="index.html" class="logo">ELI<span>FORT</span></a>
             <p>
-              Interior design, finishing and civil engineering in Uganda. Modern
-              spaces planned around function, quality and budget.
+              Architectural interior finishes, custom joinery, and turnkey civil engineering — delivered with strict accountability to Quality, Time, and Cost.
             </p>
             <div class="footer-socials">
-              <a
-                href="https://www.instagram.com/elifort_engineering_limited/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Instagram"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a
-                href="https://x.com/elifort_limited"
-                target="_blank"
-                rel="noopener"
-                aria-label="X"
-                ><i class="fab fa-x-twitter"></i
-              ></a>
-              <a
-                href="https://ug.linkedin.com/company/elifort-engineering-limited"
-                target="_blank"
-                rel="noopener"
-                aria-label="LinkedIn"
-                ><i class="fab fa-linkedin-in"></i
-              ></a>
-              <a
-                href="https://wa.me/256755041880"
-                target="_blank"
-                rel="noopener"
-                aria-label="WhatsApp"
-                ><i class="fab fa-whatsapp"></i
-              ></a>
+              <a href="https://www.linkedin.com/company/elifort-engineering-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/elifort_engineering_limited/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@elifort_engineering_ltd" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="https://x.com/elifort_limited" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+              <a href="https://wa.me/256755041880" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
           </div>
           <div class="footer-col">
-            <h4>Navigate</h4>
+            <h4>Explore</h4>
             <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="materials.html">Materials</a>
-            <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>
+            <a href="services.html">Interiors &amp; Services</a>
+            <a href="projects.html">Project Portfolio</a>
+            <a href="materials.html">Material Intelligence</a>
+            <a href="about.html">About &amp; Governance</a>
+            <a href="contact.html">Request a Quote</a>
           </div>
           <div class="footer-col">
-            <h4>Contact</h4>
+            <h4>Engineering Desk</h4>
             <a href="tel:+256787235837">+256 787 235 837</a>
-            <a href="https://wa.me/256755041880">WhatsApp: +256 755 041 880</a>
-            <a href="mailto:elifortengineering@gmail.com"
-              >elifortengineering@gmail.com</a
-            >
+            <a href="https://wa.me/256755041880" target="_blank" rel="noopener noreferrer">WhatsApp: +256 755 041 880</a>
+            <a href="mailto:elifortengineering@gmail.com">elifortengineering@gmail.com</a>
             <p style="margin-top: 10px; font-size: 0.85rem">
-              Bukoto-Kisaasi Road<br />Kampala, Uganda
+              Bukoto-Kisaasi Road, Kampala<br />
+              Mon – Sat: 8:00 AM – 5:00 PM EAT
             </p>
           </div>
         </div>
         <div class="footer-bottom">
-          © 2026 EliFort Engineering Limited. Quality · Time · Cost.
+          &copy; 2026 EliFort Engineering Limited. Quality · Time · Cost.
         </div>
       </div>
     </footer>
-
     <script src="js/script.js"></script>
   </body>
 </html>

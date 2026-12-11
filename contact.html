@@ -1,167 +1,254 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | EliFort Engineering Limited</title>
-  <meta name="description" content="Contact EliFort Engineering Limited in Kampala for interior design, finishes and civil engineering quotes. Phone, WhatsApp and email.">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-  <div class="status-bar">
-    <div class="container">
-      <span><span class="pulse"></span> Operational · Kampala, Uganda</span>
-      <span class="status-clock">--:--:-- EAT</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow" />
+    <title>Contact & Technical Enquiries | EliFort Engineering Limited</title>
+    <meta name="description" content="Request an itemised quote or site inspection from EliFort Engineering Limited in Kampala for luxury interior finishes and civil engineering." />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="status-bar">
+      <div class="container">
+        <span><span class="pulse"></span> Operational · Bukoto-Kisaasi Road, Kampala</span>
+        <div class="status-bar-right">
+          <a href="tel:+256787235837" class="status-tel"><i class="fas fa-phone"></i> +256 787 235 837</a>
+          <span class="status-clock">--:--:-- EAT</span>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">
-        ELI<span>FORT</span>
-        <span class="logo-sub">Engineering<br>Limited</span>
-      </a>
-      <button class="menu-toggle" aria-label="Menu" type="button">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="materials.html">Materials</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html" class="active">Contact</a>
-        <a href="https://wa.me/256755041880" target="_blank" rel="noopener" class="btn btn-wa">
-          <i class="fab fa-whatsapp"></i> WhatsApp
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo">
+          ELI<span>FORT</span>
+          <span class="logo-sub">Engineering<br />Limited</span>
         </a>
-      </nav>
-    </div>
-  </header>
-
-  <header class="page-hero">
-    <div class="container">
-      <h1>Contact us</h1>
-      <p>Tell us about the space. We’ll respond with next steps on scope, timeline and cost.</p>
-    </div>
-  </header>
-
-  <section class="section">
-    <div class="container contact-grid">
-      <div class="form-card">
-        <h2>Project enquiry</h2>
-        <p>Fill in the form and we’ll open a WhatsApp chat with your details ready — the fastest way to start a conversation.</p>
-        <form id="contact-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Your name</label>
-              <input type="text" id="name" name="name" required placeholder="e.g. Arthur Musisi">
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone / WhatsApp</label>
-              <input type="tel" id="phone" name="phone" required placeholder="+256 7XX XXX XXX">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="location">Project location</label>
-            <select id="location" name="location" required>
-              <option value="">Select area…</option>
-              <option value="Kampala">Kampala</option>
-              <option value="Wakiso / Kira / Naalya">Wakiso / Kira / Naalya</option>
-              <option value="Entebbe">Entebbe</option>
-              <option value="Jinja / Eastern">Jinja / Eastern Uganda</option>
-              <option value="Other / Diaspora">Other / Diaspora</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">What do you need?</label>
-            <textarea id="message" name="message" required placeholder="e.g. Frameless shower cabin for master bathroom, TV wall unit for living room, kitchen refit, commercial tiling…"></textarea>
-          </div>
-          <button type="submit" class="btn btn-bronze" style="width:100%;padding:16px">
-            <i class="fab fa-whatsapp"></i> Send via WhatsApp
-          </button>
-        </form>
-      </div>
-
-      <div class="sidebar-stack">
-        <div class="wa-card">
-          <h4><i class="fab fa-whatsapp"></i> Prefer to message directly?</h4>
-          <p>Send photos, floor plans or a short brief straight to our WhatsApp. We usually reply during business hours.</p>
-          <a href="https://wa.me/256755041880" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%">
-            Open WhatsApp
-          </a>
-        </div>
-        <div class="info-card">
-          <h4>Contact details</h4>
-          <div class="row">
-            <i class="fas fa-phone"></i>
-            <div>
-              <a href="tel:+256787235837">+256 787 235 837</a><br>
-              <a href="https://wa.me/256755041880">+256 755 041 880 (WhatsApp)</a>
-            </div>
-          </div>
-          <div class="row">
-            <i class="fas fa-envelope"></i>
-            <div>
-              <a href="mailto:elifortengineering@gmail.com">elifortengineering@gmail.com</a>
-            </div>
-          </div>
-          <div class="row">
-            <i class="fas fa-location-dot"></i>
-            <div>
-              Bukoto-Kisaasi Road<br>
-              Kampala, Uganda
-            </div>
-          </div>
-          <div class="row">
-            <i class="fas fa-clock"></i>
-            <div>
-              Mon – Sat: 8:00 AM – 5:00 PM<br>
-              Sunday: Closed
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="logo">ELI<span>FORT</span></a>
-          <p>Interior design, finishing and civil engineering in Uganda. Modern spaces planned around function, quality and budget.</p>
-          <div class="footer-socials">
-            <a href="https://www.instagram.com/elifort_engineering_limited/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://x.com/elifort_limited" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-            <a href="https://ug.linkedin.com/company/elifort-engineering-limited" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://wa.me/256755041880" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Navigate</h4>
+        <button
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          type="button"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Primary Navigation">
           <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-        <a href="materials.html">Materials</a>
+          <a href="services.html">Interiors &amp; Services</a>
           <a href="projects.html">Projects</a>
-          <a href="contact.html">Contact</a>
+          <a href="materials.html">Materials</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="active">Contact</a>
+          <a
+            href="https://wa.me/256755041880"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-wa"
+          >
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <header class="page-hero">
+        <div class="container">
+          <h1>Contact &amp; Technical Enquiries</h1>
+          <p>
+            Tell us about your room, building, or site. Our engineering desk will respond with clear next steps on scope, programme, and cost.
+          </p>
         </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <a href="tel:+256787235837">+256 787 235 837</a>
-          <a href="https://wa.me/256755041880">WhatsApp: +256 755 041 880</a>
-          <a href="mailto:elifortengineering@gmail.com">elifortengineering@gmail.com</a>
-          <p style="margin-top:10px;font-size:0.85rem">Bukoto-Kisaasi Road<br>Kampala, Uganda</p>
+      </header>
+
+      <section class="section">
+        <div class="container contact-grid">
+          <div class="form-card">
+            <h2>Request a Quote or Site Inspection</h2>
+            <p>
+              Complete your project details below to send a structured technical brief directly to our WhatsApp engineering desk.
+            </p>
+            <form id="contact-form" autocomplete="on">
+              <!-- Anti-bot honeypot field -->
+              <div style="position: absolute; left: -9999px" aria-hidden="true">
+                <label for="website_url">Leave this field blank</label>
+                <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full name / Organization *</label>
+                  <input type="text" id="name" name="name" required maxlength="80" placeholder="e.g. Arthur Musisi" />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone / WhatsApp *</label>
+                  <input type="tel" id="phone" name="phone" required maxlength="25" pattern="[+0-9\s\-()]{9,25}" placeholder="+256 7XX XXX XXX" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="service">Primary Service Needed *</label>
+                  <select id="service" name="service" required>
+                    <option value="">Select service…</option>
+                    <optgroup label="Architectural Finishes &amp; Interiors">
+                      <option value="Bathroom & Shower Systems">Bathroom &amp; Shower Systems</option>
+                      <option value="Kitchens, Joinery & TV Walls">Kitchens, Joinery &amp; TV Walls</option>
+                      <option value="Gypsum Ceilings & Partitioning">Gypsum Ceilings &amp; Partitioning</option>
+                      <option value="Tiling, Painting & Commercial Fit-out">Tiling, Painting &amp; Commercial Fit-out</option>
+                      <option value="Full Interior Turnkey Package">Full Interior Turnkey Package</option>
+                    </optgroup>
+                    <optgroup label="Civil, Structural &amp; MEP Engineering">
+                      <option value="Leakages Treatment & Dampness Control">Leakages Treatment &amp; Dampness Control</option>
+                      <option value="Plumbing Works">Plumbing Works</option>
+                      <option value="Electrical & Data Installations">Electrical &amp; Data Installations</option>
+                      <option value="Architectural & Structural Design">Architectural &amp; Structural Design</option>
+                      <option value="General Construction & Management">General Construction &amp; Management</option>
+                      <option value="Geotechnical Investigations & Surveying">Geotechnical Investigations &amp; Surveying</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="location">Project location *</label>
+                  <select id="location" name="location" required>
+                    <option value="">Select area…</option>
+                    <option value="Kampala">Kampala</option>
+                    <option value="Wakiso / Kira / Naalya">Wakiso / Kira / Naalya</option>
+                    <option value="Mukono">Mukono</option>
+                    <option value="Entebbe / Kajjansi">Entebbe / Kajjansi</option>
+                    <option value="Jinja / Eastern Uganda">Jinja / Eastern Uganda</option>
+                    <option value="Diaspora / Regional Project">Diaspora / Regional Project</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Project scope &amp; requirements *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  maxlength="1000"
+                  placeholder="Describe your rooms, dimensions, or drawings (e.g. 3 frameless shower cabins + gypsum ceiling in Kisaasi, bespoke kitchen in Kira, or dampness remediation)…"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-bronze" style="width: 100%; padding: 15px">
+                <i class="fab fa-whatsapp"></i> Send Technical Brief via WhatsApp
+              </button>
+            </form>
+          </div>
+
+          <div class="sidebar-stack">
+            <div class="wa-card">
+              <h4><i class="fab fa-whatsapp"></i> Direct Engineering Desk</h4>
+              <p>
+                Prefer to send floor plans, site photos, or a quick voice note? Message our engineers directly on WhatsApp.
+              </p>
+              <a
+                href="https://wa.me/256755041880"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-wa"
+                style="width: 100%"
+              >
+                Open WhatsApp Chat
+              </a>
+            </div>
+            <div class="info-card">
+              <h4>Head Office &amp; Contacts</h4>
+              <div class="row">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <a href="tel:+256787235837">+256 787 235 837</a><br />
+                  <a href="https://wa.me/256755041880" target="_blank" rel="noopener noreferrer">+256 755 041 880 (WhatsApp)</a>
+                </div>
+              </div>
+              <div class="row">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <a href="mailto:elifortengineering@gmail.com">elifortengineering@gmail.com</a>
+                </div>
+              </div>
+              <div class="row">
+                <i class="fas fa-location-dot"></i>
+                <div>
+                  Bukoto-Kisaasi Road<br />
+                  Kampala, Uganda
+                </div>
+              </div>
+              <div class="row">
+                <i class="fas fa-clock"></i>
+                <div>
+                  Mon – Sat: 8:00 AM – 5:00 PM EAT<br />
+                  Sunday: Closed
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">ELI<span>FORT</span></a>
+            <p>
+              Architectural interior finishes, custom joinery, and turnkey civil engineering — delivered with strict accountability to Quality, Time, and Cost.
+            </p>
+            <div class="footer-socials">
+              <a href="https://www.linkedin.com/company/elifort-engineering-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/elifort_engineering_limited/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@elifort_engineering_ltd" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="https://x.com/elifort_limited" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+              <a href="https://wa.me/256755041880" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="index.html">Home</a>
+            <a href="services.html">Interiors &amp; Services</a>
+            <a href="projects.html">Project Portfolio</a>
+            <a href="materials.html">Material Intelligence</a>
+            <a href="about.html">About &amp; Governance</a>
+            <a href="contact.html">Request a Quote</a>
+          </div>
+          <div class="footer-col">
+            <h4>Engineering Desk</h4>
+            <a href="tel:+256787235837">+256 787 235 837</a>
+            <a href="https://wa.me/256755041880" target="_blank" rel="noopener noreferrer">WhatsApp: +256 755 041 880</a>
+            <a href="mailto:elifortengineering@gmail.com">elifortengineering@gmail.com</a>
+            <p style="margin-top: 10px; font-size: 0.85rem">
+              Bukoto-Kisaasi Road, Kampala<br />
+              Mon – Sat: 8:00 AM – 5:00 PM EAT
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 EliFort Engineering Limited. Quality · Time · Cost.
         </div>
       </div>
-      <div class="footer-bottom">© 2026 EliFort Engineering Limited. Quality · Time · Cost.</div>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
-</body>
+    </footer>
+    <script src="js/script.js"></script>
+  </body>
 </html>
