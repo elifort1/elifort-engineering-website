@@ -293,7 +293,7 @@ body::before {
   .menu-toggle { display: flex; }
   .nav-links {
     position: fixed;
-    top: calc(var(--header-h) + 33px);
+    top: var(--header-h);
     left: 0; right: 0;
     background: rgba(249, 247, 243, 0.98);
     backdrop-filter: blur(18px);
@@ -307,6 +307,9 @@ body::before {
     pointer-events: none;
     transition: 0.35s var(--ease-out);
     z-index: 850;
+  }
+  .status-bar ~ .site-header .nav-links {
+    top: calc(var(--header-h) + 33px);
   }
   .nav-links.open {
     transform: translateY(0);
@@ -526,6 +529,61 @@ body::before {
   .hero-layout { grid-template-columns: 1fr; padding: 52px 0; gap: 36px; }
   .hero-3d-stage { justify-content: flex-start; }
   .spec-cube-card { max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .hero-layout {
+    padding: 44px 0 48px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    line-height: 1.45;
+    max-width: 100%;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 7.8vw, 2.65rem);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .hero-lead {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: rgba(249, 247, 243, 0.88);
+    margin: 0 auto 24px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .hero-stats {
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 22px;
+  }
+  .stat strong {
+    font-size: 1.35rem;
+  }
+  .stat span {
+    font-size: 9.5px;
+    letter-spacing: 0.7px;
+    line-height: 1.35;
+    display: block;
+    margin-top: 3px;
+  }
+  .hero-3d-stage {
+    text-align: left;
+  }
 }
 
 /* ---------- Calibrated Section Spacing (Zero Dead Air) ---------- */
@@ -1044,7 +1102,7 @@ body::before {
   letter-spacing: 0.9px;
 }
 
-/* ---------- CTA Band (Previously Missing Styles Restored!) ---------- */
+/* ---------- CTA Band ---------- */
 .cta-band {
   background: linear-gradient(135deg, var(--ink) 0%, #231f1a 100%);
   color: var(--cream);
@@ -1084,7 +1142,7 @@ body::before {
   justify-content: center;
 }
 
-/* ---------- Contact Form & Sidebar (Previously Missing Sidebar Styles Restored!) ---------- */
+/* ---------- Contact Form & Sidebar ---------- */
 .contact-grid {
   display: grid;
   grid-template-columns: 1.3fr 0.85fr;
@@ -1215,7 +1273,7 @@ body::before {
 }
 .info-card .row a:hover { color: var(--bronze-light); }
 
-/* ---------- Footer (Fixed 3-Column Alignment) ---------- */
+/* ---------- Footer ---------- */
 .site-footer {
   background: var(--ink);
   color: var(--stone-light);
